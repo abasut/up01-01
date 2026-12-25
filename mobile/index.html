@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Киносеть «Экран»</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="hdr">
+      <div class="brand">
+        <img src="icon.svg" alt="" class="logo" width="40" height="40">
+        <div>
+          <div class="title">Киносеть «Экран»</div>
+          <div class="desc">Кассе кинотеатра нужно посчитать сбор одного сеанса: зал, сколько мест продано, формат и обычный это сеанс или утренний</div>
+        </div>
+      </div>
+      <div class="ver" id="versionLabel">v0.2.4_dev</div>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="employee">Сотрудник</label>
+        <input type="text" id="employee" placeholder="необязательно" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="hall">Зал</label>
+          <input type="text" id="hall" inputmode="numeric" placeholder="1">
+        </div>
+        <div class="field">
+          <label for="seats">Места</label>
+          <input type="text" id="seats" inputmode="numeric" placeholder="100">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="format">Формат</label>
+          <select id="format">
+            <option value="">—</option>
+            <option value="2D">2D</option>
+            <option value="3D">3D</option>
+            <option value="IMAX">IMAX</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="session">Сеанс</label>
+          <select id="session">
+            <option value="">—</option>
+            <option value="обычно">обычно</option>
+            <option value="утро">утро</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="primary" type="button" onclick="calculate()">Рассчитать</button>
+        <button class="ghost" type="button" onclick="clearAll()">Очистить</button>
+      </div>
+      <div class="btns" style="margin-top:8px">
+        <button class="ghost" type="button" id="btnReceive" onclick="startReceive()">Принять с компьютера</button>
+        <button class="ghost" type="button" id="btnStopReceive" onclick="stopReceive()" style="display:none">Стоп приёма</button>
+      </div>
+      <div id="result" class="result"></div>
+      <div id="receiveStatus" class="receive-status"></div>
+    </section>
+
+    <section class="card" id="cameraCard" style="display:none">
+      <div class="hist-title">Камера</div>
+      <div id="qr-reader" style="width:100%"></div>
+    </section>
+
+    <section class="card">
+      <div class="hist-title">История</div>
+      <div id="history" class="history">
+        <div class="empty">История пуста</div>
+      </div>
+    </section>
+  </div>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="raschet.js"></script>
+  <script src="form.js"></script>
+  <script src="receive.js"></script>
+</body>
+</html>

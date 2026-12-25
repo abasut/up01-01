@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Киносеть «Экран» — Кассе кинотеатра нужно посчитать сбор одного сеанса: зал, сколько мест продано, формат и обычный это сеанс или утренний</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="icon.svg" alt="" width="40" height="40" style="border-radius:10px" class="brand-mark-img">
+          <span class="brand-mark" style="display:none">Экран</span>
+          <div class="brand-text">
+            <div class="brand-name">Киносеть «Экран»</div>
+            <div class="brand-sub">Кассе кинотеатра нужно посчитать сбор одного сеанса: зал, сколько мест продано, формат и обычный это сеанс или утренний</div>
+          </div>
+        </div>
+        <div class="topbar-meta">Утренний сеанс — 50% цены формата</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card form-card">
+        <div class="card-head">
+          <h1>Расчёт сбора</h1>
+          <p class="card-desc">Укажите параметры сеанса — программа посчитает билетный сбор</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="employee">Сотрудник</label>
+            <input type="text" id="employee" placeholder="Имя (необязательно)" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="hall">Зал</label>
+            <input type="text" id="hall" placeholder="1" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="seats">Места</label>
+            <input type="text" id="seats" placeholder="100" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="format">Формат</label>
+            <select id="format">
+              <option value="">Выберите</option>
+              <option value="2D">2D</option>
+              <option value="3D">3D</option>
+              <option value="IMAX">IMAX</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="session">Сеанс</label>
+            <select id="session">
+              <option value="">Выберите</option>
+              <option value="обычно">обычно</option>
+              <option value="утро">утро</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="btn btn-primary" onclick="calculate()">Рассчитать</button>
+          <button class="btn btn-ghost" onclick="clearAll()">Очистить</button>
+          <button class="btn btn-ghost" onclick="startTransfer()">Передать на телефон</button>
+        </div>
+
+        <div class="examples">
+          <button class="chip" onclick="setExample(1, 100, '2D', 'обычно')">Испытание 1</button>
+          <button class="chip" onclick="setExample(1, 100, '2D', 'утро')">Испытание 2</button>
+          <button class="chip" onclick="setExample(1, 'сто', '2D', 'обычно')">Испытание 3</button>
+        </div>
+
+        <div id="result" class="result"></div>
+      </section>
+
+      <section class="prices">
+        <div class="price-card">
+          <div class="price-label">2D</div>
+          <div class="price-value">350 ₽</div>
+        </div>
+        <div class="price-card">
+          <div class="price-label">3D</div>
+          <div class="price-value">480 ₽</div>
+        </div>
+        <div class="price-card">
+          <div class="price-label">IMAX</div>
+          <div class="price-value">700 ₽</div>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-head row">
+          <h2>История</h2>
+          <span class="badge">сохраняется между запусками</span>
+        </div>
+        <div id="history" class="history-list">
+          <div class="history-empty">История пуста</div>
+        </div>
+      </section>
+    </main>
+
+    
+    <section class="card" id="transferPanel" style="display:none">
+      <div class="card-head row">
+        <h2>Передача на телефон</h2>
+        <button class="btn btn-ghost" style="flex:none;padding:8px 12px" onclick="stopTransfer()">Стоп</button>
+      </div>
+      <div style="text-align:center">
+        <img id="qrImage" alt="QR" style="width:220px;height:220px;background:#fff;border:1px solid #e4e0da;border-radius:12px">
+        <div id="qrLabel" style="margin-top:10px;font-weight:600;color:#6b6560">—</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Киносеть «Экран»</span>
+      <span class="dot">·</span>
+      <span>Учебный модуль УП.01</span>
+    </footer>
+  </div>
+
+  <!-- Сначала расчёт (цены и журнал), потом форма -->
+  <script src="raschet.js"></script>
+  <script src="form.js"></script>
+  <script src="transfer.js"></script>
+</body>
+</html>
